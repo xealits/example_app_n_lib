@@ -1,0 +1,23 @@
+cmake_minimum_required(VERSION 3.28)
+
+project(an_app LANGUAGES CXX)
+
+# Generally useful settings:
+# this is the top-level app project, so the standard is known:
+set(CMAKE_CXX_STANDARD 23)
+# ignore everything in the configured build directory
+file(WRITE ${CMAKE_BINARY_DIR}/.gitignore "*")
+# run cmake --compile-no-warning-as-error to avoid this
+set(CMAKE_COMPILE_WARNING_AS_ERROR ON)
+
+# Actual project:
+add_executable(app main.cpp)
+
+# use a library
+add_subdirectory(alib)
+target_link_libraries(app PRIVATE alib)
+
+get_target_property(AVAR app INTERFACE_INCLUDE_DIRECTORIES)
+message(STATUS "INTERFACE_INCLUDE_DIRECTORIES = ${AVAR}")
+get_target_property(AVAR app INCLUDE_DIRECTORIES)
+message(STATUS "INCLUDE_DIRECTORIES = ${AVAR}")
