@@ -1,6 +1,11 @@
 #include "lib.hpp"
 
 int main() {
-  foo();
+  auto x = foo();
+
+  if (x == 10) {
+    return 1;
+  }
+
   return 0;
 }

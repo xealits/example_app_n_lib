@@ -12,10 +12,26 @@ set(CTEST_CONFIGURATION_TYPE RelWithDebInfo)
 # Dashboard actions to execute, always clearing the build directory first
 # ctest_empty_binary_directory(${CTEST_BINARY_DIRECTORY})
 ctest_start(Experimental)
-ctest_configure()
+ctest_configure(
+  OPTIONS "-DCMAKE_BUILD_TYPE=Coverage"
+)
 ctest_build()
 ctest_test()
 
+find_program(GCOV NAMES gcov)
+set(CTEST_COVERAGE_COMMAND "${GCOV}")
+
+ctest_coverage()
+
+# this would not upload the coverage in submit
+# not sure if it ran gcovr -- I did not see gcovr output in -VV
+#include(CTestCoverageCollectGCOV)
+#ctest_coverage_collect_gcov(
+#  TARBALL gcov.tar
+#)
+
 file(READ .mycdash_token _auth_token)
 string(STRIP ${_auth_token} _auth_token)
-ctest_submit(HTTPHEADER "Authorization: Bearer ${_auth_token}")
+ctest_submit(
+  HTTPHEADER "Authorization: Bearer ${_auth_token}"
+)
