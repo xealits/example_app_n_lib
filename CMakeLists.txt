@@ -24,7 +24,7 @@ if(CMAKE_BUILD_TYPE STREQUAL "Coverage" AND PROJECT_IS_TOP_LEVEL AND CMAKE_CXX_C
   set(CMAKE_SHARED_LINKER_FLAGS_COVERAGE "--coverage")
   set(CMAKE_MODULE_LINKER_FLAGS_COVERAGE "--coverage")
 
-  configure_file(gcovr.cfg.in gcovr.cfg @ONLY)
+  #configure_file(gcovr.cfg.in gcovr.cfg @ONLY)
 endif()
 
 # Actual project:

@@ -20,15 +20,7 @@ ctest_test()
 
 find_program(GCOV NAMES gcov)
 set(CTEST_COVERAGE_COMMAND "${GCOV}")
-
 ctest_coverage()
-
-# this would not upload the coverage in submit
-# not sure if it ran gcovr -- I did not see gcovr output in -VV
-#include(CTestCoverageCollectGCOV)
-#ctest_coverage_collect_gcov(
-#  TARBALL gcov.tar
-#)
 
 file(READ .mycdash_token _auth_token)
 string(STRIP ${_auth_token} _auth_token)
