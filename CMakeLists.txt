@@ -1,6 +1,7 @@
 cmake_minimum_required(VERSION 3.28)
 
 project(an_app LANGUAGES CXX)
+include(CTest) # for ctest-cdash
 
 # Generally useful settings:
 # this is the top-level app project, so the standard is known:
@@ -21,3 +22,4 @@ get_target_property(AVAR app INTERFACE_INCLUDE_DIRECTORIES)
 message(STATUS "INTERFACE_INCLUDE_DIRECTORIES = ${AVAR}")
 get_target_property(AVAR app INCLUDE_DIRECTORIES)
 message(STATUS "INCLUDE_DIRECTORIES = ${AVAR}")
+

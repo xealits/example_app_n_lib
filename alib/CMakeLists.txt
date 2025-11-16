@@ -34,6 +34,6 @@ if(BUILD_TESTING)
   #include(CTest)
 
   #add_test(NAME test_all COMMAND tests )
-  add_test(NAME test_all COMMAND $<TARGET_FILE:${PROJECT_NAME}_tests>)
+  add_test(NAME ${PROJECT_NAME}_test_all COMMAND $<TARGET_FILE:${PROJECT_NAME}_tests>)
   message(STATUS "${PROJECT_NAME} > set up CTest")
 endif()
