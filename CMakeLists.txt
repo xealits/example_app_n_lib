@@ -23,3 +23,11 @@ message(STATUS "INTERFACE_INCLUDE_DIRECTORIES = ${AVAR}")
 get_target_property(AVAR app INCLUDE_DIRECTORIES)
 message(STATUS "INCLUDE_DIRECTORIES = ${AVAR}")
 
+# Benchmark
+add_executable(bench benchmark.cpp)
+target_link_libraries(bench PRIVATE alib)
+
+if(BUILD_TESTING)
+  add_test(NAME ${PROJECT_NAME}_bench COMMAND $<TARGET_FILE:bench>)
+  message(STATUS "${PROJECT_NAME} > set up CTest")
+endif()
