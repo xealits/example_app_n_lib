@@ -1,1 +1,1 @@
-int foo(void);
+int foo(int);

@@ -16,6 +16,6 @@ TEST_CASE( "Big factorial is computed", "[factorial]" ) {
     REQUIRE( Factorial(11) == 39916800 );
 }
 
-TEST_CASE( "My lib foo()", "[lib]" ) {
-    REQUIRE( foo() == 5 );
+TEST_CASE( "My lib foo(5)", "[lib]" ) {
+    REQUIRE( foo(5) == 5*2 + 3 );
 }
